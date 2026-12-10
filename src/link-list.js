@@ -54,8 +54,33 @@ export class LinkedList {
   }
 
   at(index) {
-    let currentNode = this.head;
-    for (let i = 0; i <= index; i++) {}
+    let currentNode = this.headNode;
+
+    for (let i = 0; i <= index; i++) {
+      if (i === index) {
+        return currentNode;
+      } else if (currentNode === null) {
+        return undefined;
+      } else {
+        currentNode = currentNode.nextNode;
+      }
+    }
+  }
+
+  pop() {
+    if (this.headNode === null) return;
+    const removedValue = this.headNode.value;
+    this.headNode = this.headNode.nextNode;
+    if (this.headNode === null) {
+      this.tailNode = null;
+    }
+    return removedValue;
+  }
+
+  contains(value) {
+    let currentNode = this.headNode;
+
+    while (currentNode.value !== value) {}
   }
 }
 
@@ -64,6 +89,7 @@ list.append(10);
 list.append(20);
 list.append(30);
 list.prepend(9);
-console.log(list.tail());
+
+console.log(list.pop());
 
 console.log(list);
