@@ -80,16 +80,86 @@ export class LinkedList {
   contains(value) {
     let currentNode = this.headNode;
 
-    while (currentNode.value !== value) {}
+    while (currentNode !== null) {
+      if (currentNode.value === value) {
+        return true;
+      }
+      currentNode = currentNode.nextNode;
+    }
+    return false;
+  }
+
+  findIndex(value) {
+    let currentNode = this.headNode;
+    let index = 0;
+    while (currentNode !== null) {
+      if (currentNode.value === value) {
+        return index;
+      }
+      index++;
+      currentNode = currentNode.nextNode;
+    }
+    return -1;
+  }
+
+  toString() {
+    let currentNode = this.headNode;
+    let string = "";
+    if (currentNode === null) return string;
+
+    while (currentNode !== null) {
+      string += `( ${currentNode.value} ) -> `;
+      currentNode = currentNode.nextNode;
+    }
+    return string + "null";
+  }
+
+  insertAt(index, ...values) {
+    if (!Number.isInteger(index) || index < 0 || index > this.size())
+      throw new RangeError("Index out of bounds");
+
+    let firstNewNode = null;
+    let lastNewNode = null;
+    for (const value of values) {
+      const newNode = new Node(value);
+      if (firstNewNode === null) {
+        firstNewNode = newNode;
+        lastNewNode = newNode;
+      } else {
+        lastNewNode.nextNode = newNode;
+        lastNewNode = newNode;
+      }
+    }
+    if (index === 0) {
+      lastNewNode.nextNode = this.headNode;
+      this.headNode = firstNewNode;
+
+      if (this.tailNode === null) {
+        this.tailNode = lastNewNode;
+      }
+      return;
+    }
+
+    let currentNode = this.head;
+    for (let i = 0; i < index - 1; i++) {
+      currentNode = currentNode.nextNode;
+    }
+    lastNewNode.nextNode = currentNode.nextNode;
+    currentNode.nextNode = firstNewNode;
+
+    if (lastNewNode.nextNode === null) {
+      this.tailNode = lastNewNode;
+    }
   }
 }
 
 const list = new LinkedList();
+
 list.append(10);
 list.append(20);
 list.append(30);
 list.prepend(9);
 
-console.log(list.pop());
+list.insertAt(1, 6, 5, 7, 4);
 
 console.log(list);
