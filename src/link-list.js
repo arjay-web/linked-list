@@ -151,15 +151,34 @@ export class LinkedList {
       this.tailNode = lastNewNode;
     }
   }
+
+  removeAt(index) {
+    if (!Number.isInteger(index) || 0 > index || index >= this.size()) {
+      throw new RangeError("Index is out of bounds");
+    }
+    let currentNode = this.headNode;
+
+    for (let i = 0; i < index - 1; i++) {
+      currentNode = currentNode.nextNode;
+    }
+
+    if (index === 0) {
+      this.headNode = this.headNode.nextNode;
+      if (this.headNode === null) {
+        this.tailNode = null;
+      }
+      return;
+    }
+
+    currentNode.nextNode = currentNode.nextNode.nextNode;
+    if (currentNode.nextNode === null) {
+      this.tailNode = currentNode;
+    }
+  }
 }
 
 const list = new LinkedList();
 
-list.append(10);
-list.append(20);
-list.append(30);
-list.prepend(9);
-
-list.insertAt(1, 6, 5, 7, 4);
+list.append("dog");
 
 console.log(list);
