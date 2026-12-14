@@ -41,7 +41,7 @@ export class LinkedList {
     if (this.headNode === null) {
       return undefined;
     } else {
-      return this.headNode;
+      return this.headNode.value;
     }
   }
 
@@ -49,7 +49,7 @@ export class LinkedList {
     if (this.tailNode === null) {
       return undefined;
     } else {
-      return this.tailNode;
+      return this.tailNode.value;
     }
   }
 
@@ -58,7 +58,7 @@ export class LinkedList {
 
     for (let i = 0; i <= index; i++) {
       if (i === index) {
-        return currentNode;
+        return currentNode.value;
       } else if (currentNode === null) {
         return undefined;
       } else {
@@ -118,6 +118,8 @@ export class LinkedList {
     if (!Number.isInteger(index) || index < 0 || index > this.size())
       throw new RangeError("Index out of bounds");
 
+    if (values.length === 0) return;
+
     let firstNewNode = null;
     let lastNewNode = null;
     for (const value of values) {
@@ -140,7 +142,7 @@ export class LinkedList {
       return;
     }
 
-    let currentNode = this.head;
+    let currentNode = this.headNode;
     for (let i = 0; i < index - 1; i++) {
       currentNode = currentNode.nextNode;
     }
@@ -176,9 +178,3 @@ export class LinkedList {
     }
   }
 }
-
-const list = new LinkedList();
-
-list.append("dog");
-
-console.log(list);
